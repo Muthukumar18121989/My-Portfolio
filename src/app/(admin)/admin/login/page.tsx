@@ -6,12 +6,23 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Supabase auth error codes → plain-language reasons. Unknown codes fall back
+// to the generic message rather than echoing raw error text into the page.
+const LINK_ERROR_MESSAGES: Record<string, string> = {
+  otp_expired:
+    "That link has expired or was already used — only the newest email works. Request a new one below.",
+  "missing-token":
+    "That link had no sign-in token. If this keeps happening, the Supabase Magic Link email template must point to /auth/confirm with {{ .TokenHash }}.",
+};
+const DEFAULT_LINK_ERROR = "That link is invalid or expired — request a new one below.";
+
 export default async function AdminLoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; reason?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, reason } = await searchParams;
+  const linkErrorMessage = (reason && LINK_ERROR_MESSAGES[reason]) || DEFAULT_LINK_ERROR;
 
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-10 px-6 py-20">
@@ -25,7 +36,7 @@ export default async function AdminLoginPage({
         </div>
         {error === "invalid-link" && (
           <p className="text-xs text-danger" role="alert">
-            That link is invalid or expired — request a new one below.
+            {linkErrorMessage}
           </p>
         )}
         <LoginForm />
