@@ -78,26 +78,11 @@
   --color-focus: var(--color-accent);
 }
 
-/* Light mode overrides — every dark-mode token above gets a light equivalent. */
-@media (prefers-color-scheme: light) {
-  :root {
-    --color-bg: var(--color-paper);
-    --color-bg-surface: var(--color-paper-surface);
-    --color-border: var(--color-paper-border);
-    --color-fg: #0a0a0a;
-    --color-fg-muted: #6b6b70;
-    --color-accent: #6d28d9;
-    --color-accent-fg: #ffffff;
-    --color-secondary: #d6d6d4;
-    --color-locked: var(--color-rust-light);
-    --color-danger: var(--color-rust-light);
-    --color-good: #2d7742;
-    --color-info: #376aab;
-    --color-warning: #846428;
-    --color-grid-line: rgb(10 10 10 / 14%);
-    --color-grid-line-subtle: rgb(10 10 10 / 5%);
-  }
-}
+/*
+ * Dark is the base (the @theme tokens above). There is deliberately no
+ * prefers-color-scheme block: the site opens dark whatever the visitor's OS
+ * setting is, and light applies only when the theme toggle is used.
+ */
 
 /* Explicit theme toggle overrides (stamped on <html> by the app's theme switcher) */
 :root[data-theme="dark"] {
