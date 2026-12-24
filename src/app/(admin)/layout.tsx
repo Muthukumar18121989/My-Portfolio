@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const themeInitScript = `
 (function () {
   try {
-    var stored = window.localStorage.getItem("design-os-theme");
+    var stored = window.sessionStorage.getItem("design-os-theme");
     var theme = stored === "light" || stored === "dark" ? stored : "dark";
     document.documentElement.setAttribute("data-theme", theme);
   } catch (e) {}

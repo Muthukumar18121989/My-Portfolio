@@ -36,14 +36,14 @@ export const metadata: Metadata = {
 
 // Runs before paint via a blocking inline script so the correct theme applies
 // immediately — without this, the page would flash the wrong theme on load
-// while the client component in ThemeToggle hydrates. Always defaults to
-// "dark" when nothing is stored yet — the site no longer follows the
-// visitor's OS color-scheme preference for the first paint, only an
-// explicit choice made via ThemeToggle.
+// while the client component in ThemeToggle hydrates. Every new
+// visit opens in "dark", whatever the visitor's OS preference is. A choice
+// made via ThemeToggle is kept in sessionStorage, so it lasts for that tab's
+// visit only and never changes how the next visit opens.
 const themeInitScript = `
 (function () {
   try {
-    var stored = window.localStorage.getItem("design-os-theme");
+    var stored = window.sessionStorage.getItem("design-os-theme");
     var theme = stored === "light" || stored === "dark" ? stored : "dark";
     document.documentElement.setAttribute("data-theme", theme);
   } catch (e) {}
