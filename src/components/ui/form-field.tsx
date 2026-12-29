@@ -6,8 +6,9 @@ import { cn } from "@/lib/utils";
 // the start (this directly fixes the Phase 2 bug where the current site's
 // contact form has no actual <input>/<textarea> elements at all).
 
+// 16px on phones: iOS Safari zooms the whole page when a smaller field is focused.
 const fieldControlClasses = cn(
-  "w-full rounded-sm border border-border bg-bg-surface px-3 py-2.5 text-sm text-fg",
+  "w-full rounded-sm border border-border bg-bg-surface px-3 py-2.5 text-base text-fg md:text-sm",
   "placeholder:text-fg-muted",
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
   "disabled:pointer-events-none disabled:opacity-disabled"

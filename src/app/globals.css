@@ -88,6 +88,13 @@ body {
   font-size: clamp(2.75rem, 1.6rem + 6vw, 7.5rem);
 }
 
+/* The hero name, on top of .text-display-xl: also capped by the viewport
+   width (minus the 1.5rem side padding), so "Muthukumar D" stays on one line
+   on phones. The cap only takes effect below about 440px. */
+.text-hero-name {
+  font-size: min(clamp(2.75rem, 1.6rem + 6vw, 7.5rem), calc((100vw - 3rem) / 7.5));
+}
+
 /* Section headings. */
 .text-display-lg {
   font-family: var(--font-display);

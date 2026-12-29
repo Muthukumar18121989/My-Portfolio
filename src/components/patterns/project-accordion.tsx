@@ -197,6 +197,17 @@ function ProjectRow({
 }: ProjectRowProps) {
   const shouldReduceMotion = useReducedMotion();
   const tools = getProjectTools(project);
+  const triggerRef = React.useRef<HTMLButtonElement | null>(null);
+
+  // Opening a row closes the one above it, which can pull this row's title up
+  // behind the sticky nav (Safari has no scroll anchoring to prevent it).
+  function keepTitleInView() {
+    const trigger = triggerRef.current;
+    if (!isOpen || !trigger) return;
+    if (trigger.getBoundingClientRect().top < parseFloat(getComputedStyle(trigger).scrollMarginTop))
+      trigger.scrollIntoView({ block: "start", behavior: shouldReduceMotion ? "auto" : "smooth" });
+  }
+
   const triggerId = `project-trigger-${project.slug}`;
   const panelId = `project-panel-${project.slug}`;
 
@@ -205,14 +216,17 @@ function ProjectRow({
       <AnimatedDivider delay={dividerDelay} />
       <h3>
         <button
-          ref={registerTriggerRef}
+          ref={(el) => {
+            triggerRef.current = el;
+            registerTriggerRef(el);
+          }}
           id={triggerId}
           type="button"
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={onToggle}
           onKeyDown={onKeyNav}
-          className="group flex w-full items-start justify-between gap-6 py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus md:py-8"
+          className="group flex w-full scroll-mt-20 items-start justify-between gap-6 py-6 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus md:py-8"
         >
           <span className="flex items-baseline gap-4 md:gap-8">
             <span
@@ -253,6 +267,7 @@ function ProjectRow({
             delay: isOpen && !shouldReduceMotion ? 0.1 : 0,
           },
         }}
+        onAnimationComplete={keepTitleInView}
         className="overflow-hidden"
       >
         <ProjectDetails project={project} tools={tools} isOpen={isOpen} />

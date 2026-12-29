@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Download } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/motion/section-reveal";
 import { WordReveal } from "@/components/motion/text-reveal";
@@ -24,18 +24,29 @@ export default async function ResumePage() {
           <Reveal variant="up" delay={0.15}>
             <p className="max-w-xl text-base leading-relaxed text-fg-muted">
               10+ years of UX design experience across enterprise AI, financial infrastructure, and
-              global consulting. Preview below, or download the PDF.
+              global consulting.{" "}
+              <span className="md:hidden">Open it here, or download the PDF.</span>
+              <span className="hidden md:inline">Preview below, or download the PDF.</span>
             </p>
           </Reveal>
         </div>
-        <Button asChild size="lg">
-          <a href={RESUME_PATH} download="Muthukumar-D-Resume.pdf">
-            Download PDF <Download className="size-4" aria-hidden="true" />
-          </a>
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild size="lg">
+            <a href={RESUME_PATH} download="Muthukumar-D-Resume.pdf">
+              Download PDF <Download className="size-4" aria-hidden="true" />
+            </a>
+          </Button>
+          <Button asChild variant="secondary" size="lg" className="md:hidden">
+            <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer">
+              View Resume <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </Button>
+        </div>
       </div>
 
-      <div className="overflow-hidden border border-border bg-bg-surface">
+      {/* Phone browsers can't show a PDF inside a page (Android shows nothing,
+          iOS only the first page), so the preview is for wider screens. */}
+      <div className="hidden overflow-hidden border border-border bg-bg-surface md:block">
         <object
           data={RESUME_PATH}
           type="application/pdf"
