@@ -32,7 +32,7 @@ function MilestoneNode({ current }: { current?: boolean }) {
 function MilestoneCard({ milestone }: { milestone: CareerEntry }) {
   return (
     <div className="flex flex-col gap-4 rounded-md border border-border bg-bg-surface p-6 shadow-lg shadow-black/30">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-3 max-[359px]:flex-col">
         <div>
           <h3 className="text-display-md text-fg">{milestone.company}</h3>
           <p className="text-sm text-accent">{milestone.role}</p>

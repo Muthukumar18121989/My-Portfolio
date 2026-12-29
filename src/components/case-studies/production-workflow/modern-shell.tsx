@@ -51,13 +51,15 @@ function ModernShell({ screenTitle, activeNavItem = "Dashboard", children }: Mod
               </p>
               <h4 className="font-display text-sm font-extrabold text-fg">{screenTitle}</h4>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-2">
               <div className="hidden items-center gap-1.5 rounded-sm border border-border bg-bg-surface px-2 py-1 text-fg-muted md:flex">
                 <Search className="size-3.5" aria-hidden="true" />
                 <span className="text-xs">Search requests…</span>
               </div>
-              <Bell className="size-4 text-fg-muted" aria-hidden="true" />
-              <Button size="sm">New Request</Button>
+              <Bell className="hidden size-4 text-fg-muted sm:block" aria-hidden="true" />
+              <Button size="sm" className="shrink-0 whitespace-nowrap">
+                New Request
+              </Button>
               <span className="flex size-7 items-center justify-center rounded-full bg-accent font-mono text-[0.6rem] font-bold text-accent-fg">
                 MS
               </span>

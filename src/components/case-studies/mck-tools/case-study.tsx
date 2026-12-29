@@ -99,7 +99,9 @@ function MckToolsCaseStudy() {
             </p>
           </div>
           <div className="overflow-x-auto">
-            <RibbonMockup />
+            <div className="min-w-[36rem] sm:min-w-0">
+              <RibbonMockup />
+            </div>
           </div>
         </section>
       </Reveal>

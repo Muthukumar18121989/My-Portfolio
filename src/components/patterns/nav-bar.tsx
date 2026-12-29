@@ -49,6 +49,46 @@ function NavLink({ href, label }: { href: string; label: string }) {
 
 function NavBar({ className }: NavBarProps) {
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const openButtonRef = React.useRef<HTMLButtonElement>(null);
+  const drawerRef = React.useRef<HTMLDivElement>(null);
+
+  // While the drawer is open: the page behind doesn't scroll, focus moves in
+  // and stays in, Escape closes it, and focus returns to the menu button.
+  React.useEffect(() => {
+    if (!drawerOpen) return;
+    const openButton = openButtonRef.current;
+    const drawer = drawerRef.current;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    drawer?.querySelector<HTMLElement>("button")?.focus();
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setDrawerOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !drawer) return;
+      const items = drawer.querySelectorAll<HTMLElement>("a, button");
+      const edge = event.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? items[items.length - 1] : items[0]).focus();
+      }
+    }
+    // Rotating to a width that has the full nav hides the drawer, so close it.
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onDesktop = () => setDrawerOpen(false);
+
+    document.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      root.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
+      openButton?.focus({ preventScroll: true });
+    };
+  }, [drawerOpen]);
 
   return (
     <nav
@@ -75,16 +115,17 @@ function NavBar({ className }: NavBarProps) {
         ))}
       </ul>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-1 md:gap-3">
         <ThemeToggle />
 
         <button
+          ref={openButtonRef}
           type="button"
           aria-label="Open menu"
           aria-expanded={drawerOpen}
           aria-controls="nav-drawer"
           onClick={() => setDrawerOpen(true)}
-          className="inline-flex text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:hidden"
+          className="-my-1 -mr-3 inline-flex size-11 items-center justify-center text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:hidden"
         >
           <Menu className="size-5" aria-hidden="true" />
         </button>
@@ -99,13 +140,15 @@ function NavBar({ className }: NavBarProps) {
         />
       )}
       <div
+        ref={drawerRef}
         id="nav-drawer"
+        inert={!drawerOpen}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
         style={{ zIndex: "var(--z-drawer)" }}
         className={cn(
-          "fixed inset-y-0 right-0 flex w-72 flex-col gap-1 border-l border-border bg-bg p-6 transition-transform duration-300 ease-[var(--ease-editorial)] md:hidden",
+          "fixed inset-y-0 right-0 flex w-72 flex-col gap-1 overflow-y-auto border-l border-border bg-bg p-6 transition-transform duration-300 ease-[var(--ease-editorial)] md:hidden",
           drawerOpen ? "translate-x-0" : "translate-x-full",
           "motion-reduce:transition-none"
         )}
@@ -114,7 +157,7 @@ function NavBar({ className }: NavBarProps) {
           type="button"
           aria-label="Close menu"
           onClick={() => setDrawerOpen(false)}
-          className="mb-6 self-end text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="-mt-3 -mr-3 mb-3 inline-flex size-11 flex-none items-center justify-center self-end text-fg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <X className="size-5" aria-hidden="true" />
         </button>

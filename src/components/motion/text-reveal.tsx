@@ -103,22 +103,37 @@ function CharReveal({
   stagger = STAGGER.tight,
 }: CharRevealProps) {
   const shouldReduceMotion = useReducedMotion();
-  const chars = Array.from(text);
+  // Each word is its own no-wrap group: every character is an inline-block, so
+  // without this a narrow screen can break a line in the middle of a word.
+  const words = text.split(" ").map((word) => Array.from(word));
+  const wordStarts = words.map((_, w) =>
+    words.slice(0, w).reduce((total, word) => total + word.length + 1, 0)
+  );
 
   return (
     <span className={cn("inline-block", className)} aria-label={text}>
-      {chars.map((ch, i) => (
-        <motion.span
-          key={i}
-          aria-hidden="true"
-          className={cn("inline-block", charClassName)}
-          initial={shouldReduceMotion ? undefined : { opacity: 0, y: DISTANCE.md }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: DURATION.fast, delay: delay + i * stagger, ease: EASE_EDITORIAL }}
-        >
-          {ch === " " ? " " : ch}
-        </motion.span>
+      {words.map((word, w) => (
+        <React.Fragment key={w}>
+          {w > 0 && " "}
+          <span aria-hidden="true" className="inline-block whitespace-nowrap">
+            {word.map((ch, c) => (
+              <motion.span
+                key={c}
+                className={cn("inline-block", charClassName)}
+                initial={shouldReduceMotion ? undefined : { opacity: 0, y: DISTANCE.md }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{
+                  duration: DURATION.fast,
+                  delay: delay + (wordStarts[w] + c) * stagger,
+                  ease: EASE_EDITORIAL,
+                }}
+              >
+                {ch}
+              </motion.span>
+            ))}
+          </span>
+        </React.Fragment>
       ))}
     </span>
   );

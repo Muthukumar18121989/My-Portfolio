@@ -141,7 +141,7 @@ function ProjectsGrid({ projects }: ProjectsGridProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects…"
-            className="w-full rounded-sm border border-border bg-bg-surface py-2.5 pr-3 pl-9 text-sm text-fg placeholder:text-fg-muted outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus"
+            className="w-full rounded-sm border border-border bg-bg-surface py-2.5 pr-3 pl-9 text-base text-fg md:text-sm placeholder:text-fg-muted outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus"
           />
         </label>
 

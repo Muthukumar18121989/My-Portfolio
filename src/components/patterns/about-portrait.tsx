@@ -72,8 +72,7 @@ function AboutPortrait({ name, photoUrl, className }: AboutPortraitProps) {
       {/* Decorative rotating ring — purely ornamental, hidden from a11y tree */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 rounded-full border border-dashed border-border"
-        style={{ margin: "-2.5rem" }}
+        className="absolute inset-0 -z-10 -m-4 rounded-full border border-dashed border-border sm:-m-10"
         animate={shouldReduceMotion ? undefined : { rotate: 360 }}
         transition={
           shouldReduceMotion ? undefined : { duration: 70, repeat: Infinity, ease: "linear" }

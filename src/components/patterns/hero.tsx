@@ -78,7 +78,7 @@ function Hero({ profile }: HeroProps) {
           </div>
         </Reveal>
         <h1 className="text-fg">
-          <span className="block text-display-xl">
+          <span className="text-display-xl text-hero-name block">
             <CharReveal text={profile.name} />
           </span>
         </h1>

@@ -54,13 +54,13 @@ function Footer({ className, linkedinUrl }: FooterProps) {
             </span>
           </div>
 
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-1 md:gap-2.5">
             <span className="text-meta text-fg-muted">Site</span>
             {FOOTER_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className="w-fit py-1.5 text-sm text-fg-muted transition-colors md:w-auto md:py-0 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 {link.label}
               </Link>
@@ -68,7 +68,7 @@ function Footer({ className, linkedinUrl }: FooterProps) {
           </div>
 
           {externalLinks.length > 0 && (
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-1 md:gap-2.5">
               <span className="text-meta text-fg-muted">Elsewhere</span>
               {externalLinks.map((link) => (
                 <a
@@ -76,7 +76,7 @@ function Footer({ className, linkedinUrl }: FooterProps) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-fg-muted transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="w-fit py-1.5 text-sm text-fg-muted transition-colors md:w-auto md:py-0 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   {link.label}
                 </a>

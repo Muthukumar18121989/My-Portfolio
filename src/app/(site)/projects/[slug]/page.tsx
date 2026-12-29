@@ -109,6 +109,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         : SECTION_ORDER
   ).filter((key) => Boolean(project.sections?.[key]));
 
+  // On phones each screenshot shows whole, at its own proportions (width and
+  // height below are only a placeholder ratio until it loads). Cropping to a
+  // fixed box there cut off most of the tall ones.
   const screenshotsGrid = (
     <div className="grid gap-10 md:grid-cols-2">
       {project.screenshots.map((shot) =>
@@ -127,26 +130,28 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </figure>
         ) : project.screenshotStyle === "contain" ? (
           <figure key={shot.src} className="overflow-hidden border border-border bg-bg-surface">
-            <div className="relative h-[420px] w-full">
+            <div className="relative w-full md:h-[420px]">
               <Image
                 src={shot.src}
                 alt={`${project.title} — ${shot.caption}`}
-                fill
+                width={1600}
+                height={1000}
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-contain"
+                className="h-auto w-full md:absolute md:inset-0 md:h-full md:object-contain"
               />
             </div>
             <figcaption className="px-4 py-3 text-sm text-fg-muted">{shot.caption}</figcaption>
           </figure>
         ) : (
           <figure key={shot.src} className="overflow-hidden border border-border bg-bg-surface">
-            <div className="relative aspect-[16/10]">
+            <div className="relative md:aspect-[16/10]">
               <Image
                 src={shot.src}
                 alt={`${project.title} — ${shot.caption}`}
-                fill
+                width={1600}
+                height={1000}
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover"
+                className="h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover"
               />
             </div>
             <figcaption className="px-4 py-3 text-sm text-fg-muted">{shot.caption}</figcaption>
@@ -183,7 +188,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <MetadataChip label="Type">{project.type}</MetadataChip>
             <MetadataChip label="Year">{project.year}</MetadataChip>
             {project.externalUrl && (
-              <Button asChild variant="secondary" size="sm" className="ml-1">
+              <Button asChild variant="secondary" size="sm" className="sm:ml-1">
                 <a href={project.externalUrl} target="_blank" rel="noopener noreferrer">
                   {project.externalUrlLabel ?? "View live"}{" "}
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />

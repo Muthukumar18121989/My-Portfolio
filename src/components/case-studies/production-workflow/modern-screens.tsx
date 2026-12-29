@@ -48,9 +48,9 @@ function ModernInbox() {
         {DUMMY_REQUESTS.map((r) => (
           <div
             key={r.id}
-            className="flex items-center justify-between gap-3 rounded-md border border-border bg-bg-surface px-3 py-2.5"
+            className="flex flex-col items-start gap-2 rounded-md border border-border bg-bg-surface px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3"
           >
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="flex max-w-full min-w-0 items-center gap-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-border font-mono text-[0.6rem] font-bold text-fg">
                 {r.requestor
                   .split(" ")
@@ -64,7 +64,7 @@ function ModernInbox() {
                 </p>
               </div>
             </div>
-            <div className="flex shrink-0 gap-1.5">
+            <div className="flex shrink-0 gap-1.5 pl-10 sm:pl-0">
               <Chip label={r.priority} styles={PRIORITY_STYLES} />
               <Chip label={r.status} styles={STATUS_STYLES} />
             </div>
