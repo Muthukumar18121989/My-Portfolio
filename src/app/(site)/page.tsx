@@ -19,8 +19,8 @@ const TOTAL_SECTIONS = "06";
 
 // Curated order for the homepage's "Selected Work" index — deliberately
 // distinct from `project.featured` (which also governs the /projects grid):
-// this list adds Virtual Personal Stylist and SSG Products alongside the 4
-// featured enterprise case studies.
+// this list adds Virtual Personal Stylist, SSG Products, and Chatter alongside
+// the 4 featured enterprise case studies.
 const SELECTED_WORK_SLUGS = [
   "twinx-ai-platform",
   "euroclear-bank",
@@ -28,6 +28,7 @@ const SELECTED_WORK_SLUGS = [
   "production-workflow-revamp",
   "mck-tools",
   "ssg-products",
+  "chatter",
 ] as const;
 
 export default async function Home() {
